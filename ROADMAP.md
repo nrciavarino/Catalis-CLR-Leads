@@ -1,6 +1,6 @@
 # Compass Leads — Roadmap
 
-Open backlog as of **v1.15.4**. Completed work lives in the README changelog.
+Open backlog as of **v1.15.6**. Completed work lives in the README changelog.
 
 **Lift scale (1–5):** 1 = a few lines or a small UI tweak; 2 = a contained feature reusing
 existing patterns; 3 = new data shape or a new screen; 4 = multi-part feature, new integration,
@@ -39,6 +39,7 @@ missing (see the follow-up queue).
 | Keyboard focus order and skip link | 1 | QA-14. The tab bar comes before the header in the DOM, and focus drops to the page body once. |
 | Large-event performance: virtualize or paginate the Leads list | 3 | Measured at 600 leads: render 84 ms but about 9,650 DOM nodes (no virtualization). A 2,000+ lead event may be slow on older phones. Re-measure on a real phone first; attendee-list and memory-leak runs were not completed. |
 | Real-device QA checklist run before each release | 1 | Untested in the QA pass: camera scan, torch, CSV import edge cases (empty file, BOM, semicolon delimiter, duplicate headers, wrong file type), real Firestore offline and concurrency, real AI calls, Firefox, Safari and Edge. |
+| Capture the photo from the live camera preview (one tap, no round trip to the phone's camera app) | 3 | Follow-up to photo mode. Grab a frame from the open viewfinder instead of launching the native camera, so each badge is one tap. Needs a check that frame resolution is good enough for the badge read |
 | AI-assisted note capture | 4 | |
 | Follow-up message / e-card correspondence | 4 | Needs research before scoping. The AI-draft-in-Mail half is now its own item above. |
 | NFC / RFID badge reading | 4 | Android-only (Web NFC); not available on iOS. |

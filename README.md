@@ -7,7 +7,7 @@ a phone browser, no app install required.
 Built for a single conference booth used by multiple reps at once; every phone reads and writes
 the same live data.
 
-**Current version:** `v1.15.4` (shown in the app's header and Setup tab — always check this
+**Current version:** `v1.15.6` (shown in the app's header and Setup tab — always check this
 matches what's in this repo before assuming a device is up to date)
 
 ---
@@ -305,6 +305,20 @@ manually replace `index.html` on the host.
 
 ## Changelog
 
+- **v1.15.6** — Setup → Scan mode: auto-scan on/off
+  - New: **a per-phone toggle to turn auto-scan off**, for venues whose badge QR codes are encrypted or
+    read only by the venue's own scanner. Off = "photo mode": the live camera is released, the viewfinder
+    and Stop-camera/Flashlight controls are hidden, nothing can open a lead by itself, and **Take photo**
+    becomes a large full-width button (Enter manually and My card stay). The setting is remembered on the
+    phone, survives a reload, and can be reversed from Setup or from the Photo mode panel. Default is on,
+    so nothing changes for anyone who does not touch it.
+- **v1.15.5** — attendee CSV accents
+  - Fixed: **accented names in an uploaded attendee list showed as � (for example S�bastien
+    Delisle-C��).** Excel's "CSV (Comma delimited)" saves in Windows-1252, but the importer read every
+    file as UTF-8. The app now decodes the file bytes itself: UTF-16 (by its byte-order mark), then strict
+    UTF-8 (BOM stripped), then Windows-1252. When it falls back, the upload toast says so. Lists
+    already uploaded keep their broken characters (the original letters are not recoverable from
+    them): remove the attendee list and upload the file again.
 - **v1.15.4** — fixes from a pre-release QA pass
   - Fixed: **typing the same person in by hand twice no longer slips through.** Manual entries now get
     the duplicate check when you tap Save (same name, or same email as an existing lead), with
